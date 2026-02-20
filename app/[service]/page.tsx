@@ -18,16 +18,19 @@ export async function generateMetadata({
 
   return {
     title: `${serviceName} - Sunsetted | Element Cloud Services`,
-    description: `${serviceName} has been sunsetted by Element Cloud Services. Learn about data export, migration options, and support.`,
+    description: `${serviceName} has been sunsetted by Element Cloud Services.`,
   }
 }
 
 export default async function ServiceSunsetPage({
   params,
+  searchParams,
 }: {
   params: Promise<{ service: string }>
+  searchParams: Promise<{ deprecatedDate?: string }>
 }) {
   const { service } = await params
+  const { deprecatedDate } = await searchParams
 
-  return <SunsetNotice service={service} />
+  return <SunsetNotice service={service} deprecatedDate={deprecatedDate} />
 }
